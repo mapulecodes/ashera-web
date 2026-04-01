@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arshera — Safety in Sisterhood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+<style>
+  /* ── DARK THEME (default) ── */
+  :root,
+  [data-theme="dark"] {
+    --bg: #0A0812;
+    --bg-2: #140D24;
+    --bg-3: #1E1035;
+    --bg-card: rgba(255,255,255,0.028);
+    --bg-card-hover: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.065);
+    --border-hover: rgba(201,168,76,0.2);
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --teal: #2ABFBF;
+    --fg: #FFFFFF;
+    --text-dim: rgba(255,255,255,0.45);
+    --text-mid: rgba(255,255,255,0.72);
+    --nav-scrolled: rgba(10,8,18,0.92);
+    --nav-border: rgba(255,255,255,0.05);
+    --hero-blob-1: rgba(45,27,94,0.45);
+    --hero-blob-2: rgba(42,191,191,0.07);
+    --step-n: rgba(201,168,76,0.1);
+    --why-prob-bg: rgba(255,255,255,0.025);
+    --why-sol-border: rgba(201,168,76,0.18);
+    --wl-bg: linear-gradient(135deg, rgba(30,16,53,0.78), rgba(10,8,18,0.92));
+    --scrollbar-thumb: #2D1B5E;
+    --feat-wide-bg: linear-gradient(135deg, rgba(80,12,12,0.45), rgba(22,5,5,0.85));
+    --feat-wide-border: rgba(200,55,55,0.2);
+    --feat-wide-title: #FF9090;
+    --noise-opacity: 0.5;
+    --footer-border: rgba(255,255,255,0.055);
+    --footer-copy: rgba(255,255,255,0.22);
+    --footer-copy-border: rgba(255,255,255,0.04);
+    --divider: rgba(201,168,76,0.18);
+    --prob-lbl: #FF8888;
+  }
+
+  /* ── LIGHT THEME ── */
+  [data-theme="light"] {
+    --bg: #FAF7F2;
+    --bg-2: #F2EDE4;
+    --bg-3: #EDE6D8;
+    --bg-card: rgba(255,255,255,0.8);
+    --bg-card-hover: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(160,120,32,0.35);
+    --gold: #9A6E10;
+    --gold-light: #A87818;
+    --teal: #187878;
+    --fg: #1A1228;
+    --text-dim: rgba(26,18,40,0.5);
+    --text-mid: rgba(26,18,40,0.7);
+    --nav-scrolled: rgba(250,247,242,0.95);
+    --nav-border: rgba(0,0,0,0.07);
+    --hero-blob-1: rgba(201,168,76,0.14);
+    --hero-blob-2: rgba(26,144,144,0.07);
+    --step-n: rgba(154,110,16,0.15);
+    --why-prob-bg: rgba(0,0,0,0.025);
+    --why-sol-border: rgba(154,110,16,0.25);
+    --wl-bg: linear-gradient(135deg, rgba(201,168,76,0.07), rgba(240,232,215,0.9));
+    --scrollbar-thumb: #C9A84C;
+    --feat-wide-bg: linear-gradient(135deg, rgba(220,60,60,0.05), rgba(255,240,240,0.85));
+    --feat-wide-border: rgba(200,55,55,0.15);
+    --feat-wide-title: #B02020;
+    --noise-opacity: 0.15;
+    --footer-border: rgba(0,0,0,0.08);
+    --footer-copy: rgba(26,18,40,0.35);
+    --footer-copy-border: rgba(0,0,0,0.05);
+    --divider: rgba(154,110,16,0.2);
+    --prob-lbl: #C03030;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.6;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+    opacity: var(--noise-opacity);
+    transition: opacity 0.4s;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, border-color 0.4s;
+  }
+  nav.scrolled {
+    background: var(--nav-scrolled);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--nav-border);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .nav-logo { height: 38px; width: auto; display: block; }
+  .nav-right { display: flex; align-items: center; gap: 0.9rem; }
+
+  /* ── THEME TOGGLE ── */
+  .theme-toggle {
+    position: relative;
+    width: 52px; height: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-hover);
+    border-radius: 14px; cursor: pointer;
+    transition: all 0.35s; outline: none; padding: 0;
+    display: flex; align-items: center;
+  }
+  .theme-toggle:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+  .toggle-track {
+    width: 100%; height: 100%; border-radius: 14px;
+    display: flex; align-items: center;
+    padding: 0 4px; justify-content: space-between;
+    font-size: 11px; user-select: none;
+    pointer-events: none;
+  }
+  .toggle-knob {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #9B6B1E);
+    position: absolute; left: 4px;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  [data-theme="light"] .toggle-knob { transform: translateX(24px); }
+
+  .nav-btn {
+    border: 1px solid var(--gold); color: var(--gold);
+    background: transparent; padding: 0.45rem 1.3rem;
+    border-radius: 2rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; cursor: pointer; transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-btn:hover { background: var(--gold); color: var(--bg); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 9rem 5vw 6rem; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    transition: opacity 0.4s;
+  }
+  [data-theme="dark"] .hero-bg {
+    background:
+      radial-gradient(ellipse 75% 65% at 68% 38%, rgba(45,27,94,0.65) 0%, transparent 60%),
+      radial-gradient(ellipse 45% 45% at 18% 82%, rgba(42,191,191,0.1) 0%, transparent 55%),
+      radial-gradient(ellipse 35% 35% at 85% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  [data-theme="light"] .hero-bg {
+    background:
+      radial-gradient(ellipse 75% 65% at 68% 38%, rgba(201,168,76,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse 45% 45% at 18% 82%, rgba(26,144,144,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse 35% 35% at 85% 80%, rgba(154,110,16,0.05) 0%, transparent 50%);
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%; filter: blur(70px);
+    animation: floatBlob 9s ease-in-out infinite;
+    transition: background 0.4s;
+  }
+  .hero-blob-1 { width: 520px; height: 520px; background: var(--hero-blob-1); top: -8%; right: 2%; }
+  .hero-blob-2 { width: 280px; height: 280px; background: var(--hero-blob-2); bottom: 8%; left: 2%; animation-delay: -4s; }
+  @keyframes floatBlob {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-28px) scale(1.05); }
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; width: 100%; max-width: 1100px; margin: 0 auto; flex-wrap: wrap;
+  }
+  .hero-text { max-width: 700px; opacity: 0; animation: riseUp 1s ease 0.15s forwards; }
+  @keyframes riseUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.28);
+    color: var(--gold-light); padding: 0.3rem 0.9rem;
+    border-radius: 2rem; font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 1.8rem;
+    transition: color 0.4s;
+  }
+  [data-theme="light"] .eyebrow {
+    background: rgba(154,110,16,0.07); border-color: rgba(154,110,16,0.25);
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); animation: blink 2s ease infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+    font-weight: 300; line-height: 1.07; margin-bottom: 1.4rem;
+    color: var(--fg); transition: color 0.4s;
+  }
+  h1 em { font-style: italic; color: var(--gold-light); }
+  h1 .all-gold { color: var(--gold-light); font-style: normal; }
+
+  .cta-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #9B6B1E);
+    color: #fff; border: none; padding: 0.88rem 2rem; border-radius: 3rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(201,168,76,0.32); }
+  .btn-text {
+    color: var(--text-mid); font-size: 0.88rem; text-decoration: none;
+    transition: color 0.3s; display: flex; align-items: center; gap: 0.3rem;
+  }
+  .btn-text:hover { color: var(--fg); }
+
+  /* ── SHARED ── */
+  .divider {
+    height: 1px; margin: 0 5vw;
+    background: linear-gradient(to right, transparent, var(--divider), transparent);
+    transition: background 0.4s;
+  }
+  section { position: relative; z-index: 1; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 6rem 5vw; }
+  .s-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--gold); font-size: 0.73rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1.1rem;
+    transition: color 0.4s;
+  }
+  .s-label::before { content: ''; width: 22px; height: 1px; background: var(--gold); }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 3.8vw, 3.3rem);
+    font-weight: 300; line-height: 1.14; margin-bottom: 0.9rem;
+    color: var(--fg); transition: color 0.4s;
+  }
+  h2 em { font-style: italic; color: var(--gold-light); }
+  .s-desc { color: var(--text-mid); font-size: 0.97rem; max-width: 520px; line-height: 1.78; }
+
+  /* ── HOW IT WORKS ── */
+  #how { transition: background 0.4s; }
+  [data-theme="dark"] #how { background: linear-gradient(to bottom, transparent, rgba(30,16,53,0.25), transparent); }
+  [data-theme="light"] #how { background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.04), transparent); }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1.4rem; margin-top: 3rem; }
+  .step {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 1.8rem 1.4rem;
+    transition: all 0.4s; position: relative; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  }
+  [data-theme="light"] .step { box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .step::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.04), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .step:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,0.08); }
+  .step:hover::before { opacity: 1; }
+  .step-n {
+    font-family: 'Cormorant Garamond', serif; font-size: 3.2rem;
+    font-weight: 300; color: var(--step-n); line-height: 1; margin-bottom: 0.8rem;
+    transition: color 0.4s;
+  }
+  .step-ico {
+    width: 42px; height: 42px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 0.9rem;
+  }
+  .ico-g { background: rgba(201,168,76,0.11); }
+  .ico-t { background: rgba(42,191,191,0.09); }
+  .ico-r { background: rgba(220,55,55,0.1); }
+  .ico-p { background: rgba(130,90,210,0.1); }
+  [data-theme="light"] .ico-g { background: rgba(154,110,16,0.1); }
+  [data-theme="light"] .ico-t { background: rgba(24,120,120,0.09); }
+  [data-theme="light"] .ico-r { background: rgba(200,50,50,0.07); }
+  [data-theme="light"] .ico-p { background: rgba(100,60,180,0.07); }
+  .step-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--fg); }
+  .step-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.65; }
+
+  /* ── FEATURES ── */
+  .feat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto; gap: 1.3rem; margin-top: 3rem;
+  }
+  @media (max-width: 700px) { .feat-grid { grid-template-columns: 1fr; } }
+  .feat {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 1.9rem;
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  [data-theme="light"] .feat { box-shadow: 0 2px 14px rgba(0,0,0,0.05); }
+  .feat::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .feat:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+  .feat:hover::after { opacity: 1; }
+  .feat-wide { grid-column: span 2; background: var(--feat-wide-bg); border-color: var(--feat-wide-border); }
+  @media (max-width: 700px) { .feat-wide { grid-column: span 1; } }
+  .feat-emo { font-size: 1.7rem; margin-bottom: 0.9rem; display: block; }
+  .feat-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.45rem; color: var(--fg); }
+  .feat-wide .feat-title { color: var(--feat-wide-title); }
+  .feat-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.65; }
+  .feat-tag {
+    display: inline-block;
+    background: rgba(42,191,191,0.09); border: 1px solid rgba(42,191,191,0.18);
+    color: var(--teal); font-size: 0.62rem; font-weight: 500;
+    padding: 3px 8px; border-radius: 2rem; margin-top: 0.75rem;
+    letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.4s;
+  }
+  [data-theme="light"] .feat-tag { background: rgba(24,120,120,0.07); border-color: rgba(24,120,120,0.18); }
+
+  /* ── WHY ── */
+  #why { transition: background 0.4s; }
+  [data-theme="dark"] #why { background: linear-gradient(to bottom, transparent, rgba(45,27,94,0.13), transparent); }
+  [data-theme="light"] #why { background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.05), transparent); }
+
+  .why-grid { display: grid; gap: 1.8rem; margin-top: 3rem; }
+  @media (min-width: 760px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+  .why-box { border-radius: 18px; padding: 2.3rem; position: relative; overflow: hidden; transition: all 0.4s; }
+  .why-prob { background: var(--why-prob-bg); border: 1px solid var(--border); }
+  [data-theme="light"] .why-prob { box-shadow: 0 2px 14px rgba(0,0,0,0.04); }
+  .why-sol {
+    border: 1px solid var(--why-sol-border);
+  }
+  [data-theme="dark"] .why-sol { background: linear-gradient(135deg, rgba(30,16,53,0.88), rgba(14,10,25,0.95)); }
+  [data-theme="light"] .why-sol { background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(240,232,215,0.7)); box-shadow: 0 2px 14px rgba(0,0,0,0.04); }
+  .why-sol::before {
+    content: ''; position: absolute;
+    top: -40%; right: -20%; width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(42,191,191,0.07), transparent 60%);
+  }
+  .why-lbl {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; display: flex; align-items: center;
+    gap: 0.4rem; margin-bottom: 1.1rem;
+  }
+  .why-lbl.p { color: var(--prob-lbl); }
+  .why-lbl.s { color: var(--gold); }
+  .why-h {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.55rem;
+    font-weight: 400; margin-bottom: 1rem; line-height: 1.25;
+    color: var(--fg); transition: color 0.4s;
+  }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .why-list li {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    font-size: 0.88rem; color: var(--text-mid); line-height: 1.5;
+  }
+  .why-list li::before { content: '→'; color: var(--gold); font-size: 0.78rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .why-list.sol li::before { content: '✓'; color: var(--teal); }
+
+  /* ── TRUST ── */
+  .trust-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 1.1rem; margin-top: 3rem;
+  }
+  .trust-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.7rem 1.4rem;
+    text-align: center; transition: all 0.3s;
+  }
+  [data-theme="light"] .trust-card { box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+  .trust-card:hover {
+    border-color: rgba(42,191,191,0.3);
+    background: var(--bg-card-hover);
+    transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+  }
+  .trust-ico { font-size: 1.9rem; margin-bottom: 0.7rem; }
+  .trust-title { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.45rem; color: var(--fg); }
+  .trust-desc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.6; }
+
+  /* ── WAITLIST ── */
+  #waitlist { padding: 2rem 0 6rem; }
+  .wl-box {
+    max-width: 680px; margin: 0 auto; text-align: center; padding: 4rem 3rem;
+    background: var(--wl-bg);
+    border: 1px solid var(--why-sol-border);
+    border-radius: 26px; position: relative; overflow: hidden; transition: all 0.4s;
+  }
+  [data-theme="light"] .wl-box { box-shadow: 0 4px 28px rgba(0,0,0,0.07); }
+  .wl-box::before {
+    content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(201,168,76,0.055), transparent 60%);
+    pointer-events: none;
+  }
+  .wl-box::after {
+    content: ''; position: absolute; bottom: -40%; left: 25%;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(42,191,191,0.045), transparent 60%);
+    pointer-events: none;
+  }
+  .wl-moon { font-size: 2.8rem; margin-bottom: 1.3rem; display: block; }
+  .wl-box h2 { margin-bottom: 0.9rem; }
+  .wl-desc { color: var(--text-mid); font-size: 0.93rem; margin-bottom: 2.3rem; line-height: 1.72; position: relative; z-index: 1; }
+  .wl-form { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+  .wl-input {
+    flex: 1; min-width: 230px; max-width: 340px;
+    background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.11);
+    color: var(--fg); padding: 0.82rem 1.2rem;
+    border-radius: 3rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; outline: none; transition: all 0.3s;
+  }
+  [data-theme="light"] .wl-input { background: rgba(255,255,255,0.75); border-color: rgba(0,0,0,0.1); }
+  .wl-input::placeholder { color: var(--text-dim); }
+  .wl-input:focus {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+  }
+  [data-theme="light"] .wl-input:focus { background: rgba(255,255,255,0.95); }
+  .wl-submit {
+    background: linear-gradient(135deg, var(--gold), #8E5C14);
+    color: #fff; border: none; padding: 0.82rem 1.9rem; border-radius: 3rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.93rem;
+    font-weight: 500; cursor: pointer; transition: all 0.3s; white-space: nowrap;
+  }
+  .wl-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,0.32); }
+  .wl-note { font-size: 0.76rem; color: var(--text-dim); margin-top: 1rem; position: relative; z-index: 1; }
+  .wl-success {
+    display: none; color: var(--teal); font-size: 0.93rem;
+    margin-top: 1.4rem; position: relative; z-index: 1;
+  }
+  .wl-success.show { display: block; animation: riseUp 0.5s ease forwards; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--footer-border);
+    padding: 2.5rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem; transition: border-color 0.4s;
+  }
+  .f-brand .f-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--gold); letter-spacing: 0.06em; }
+  .f-brand .f-tag { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem; }
+  .f-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .f-links a { color: var(--text-dim); font-size: 0.83rem; text-decoration: none; transition: color 0.3s; }
+  .f-links a:hover { color: var(--gold); }
+  .f-copy {
+    width: 100%; text-align: center; font-size: 0.72rem; color: var(--footer-copy);
+    border-top: 1px solid var(--footer-copy-border); padding-top: 1.3rem; margin-top: 1rem;
+    transition: color 0.4s, border-color 0.4s;
+  }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(22px); transition: all 0.72s cubic-bezier(0.4,0,0.2,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.1s; }
+  .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; }
+  .d4 { transition-delay: 0.4s; }
+
+  @media (max-width: 580px) {
+    .wrap { padding: 4rem 5vw; }
+    .wl-box { padding: 2.8rem 1.5rem; }
+    footer { justify-content: center; text-align: center; }
+    .f-links { justify-content: center; }
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+  ::selection { background: rgba(201,168,76,0.22); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-brand" aria-label="Arshera">
+    <img src="https://raw.githubusercontent.com/mapulecodes/fridayimages/refs/heads/main/images/arsheralogo.png" alt="Arshera" class="nav-logo" />
+  </a>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+      <div class="toggle-track">
+        <span>🌙</span>
+        <span>☀️</span>
+      </div>
+      <div class="toggle-knob" id="toggleKnob">
+        <span id="toggleIcon">🌙</span>
+      </div>
+    </button>
+    <a href="#waitlist" class="nav-btn">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">
+        <div class="eyebrow-dot"></div>
+        Built for African women. Made for the world.
+      </div>
+      <h1>
+        You deserve to<br>feel <em>safe,</em><br>
+        <span class="all-gold">everywhere you go.</span>
+      </h1>
+      <div class="cta-row">
+        <a href="#waitlist" class="btn-gold">Join the waitlist →</a>
+        <a href="#how" class="btn-text">See how it works ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="s-label reveal">How it works</div>
+    <h2 class="reveal d1">Simple. <em>Powerful.</em><br>Always by your side.</h2>
+    <p class="s-desc reveal d2">Four steps to total peace of mind — whether you're commuting, travelling, or just want someone to know you're safe.</p>
+    <div class="steps">
+      <div class="step reveal d1">
+        <div class="step-n">01</div>
+        <div class="step-ico ico-g">👯‍♀️</div>
+        <div class="step-title">Build your circle</div>
+        <p class="step-desc">Add trusted friends, family, and verified sisters to your private safety network. No strangers, ever.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-n">02</div>
+        <div class="step-ico ico-t">📍</div>
+        <div class="step-title">Track your journey</div>
+        <p class="step-desc">Share your live location with your circle when you need it. They see exactly where you are and where you're headed.</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-n">03</div>
+        <div class="step-ico ico-r">🆘</div>
+        <div class="step-title">Trigger SOS instantly</div>
+        <p class="step-desc">One press sends your location to your whole circle and local authorities. Works even with your phone locked.</p>
+      </div>
+      <div class="step reveal d4">
+        <div class="step-n">04</div>
+        <div class="step-ico ico-p">🔔</div>
+        <div class="step-title">Stay informed, always</div>
+        <p class="step-desc">Receive real-time danger zone alerts, missing person notices, and community-verified safety updates near you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="s-label reveal">Core features</div>
+    <h2 class="reveal d1">Everything you need to move<br>through the world <em>fearlessly.</em></h2>
+    <div class="feat-grid">
+      <div class="feat feat-wide reveal d1">
+        <span class="feat-emo">🆘</span>
+        <div class="feat-title">Panic Button (SOS)</div>
+        <p class="feat-desc">A single press triggers an emergency alert, sending your GPS coordinates to your trusted contacts and activating a 60-second audio recording. Operates even with your screen locked.</p>
+        <span class="feat-tag">Always-on protection</span>
+      </div>
+      <div class="feat reveal d2">
+        <span class="feat-emo">📡</span>
+        <div class="feat-title">Track Me Live</div>
+        <p class="feat-desc">Share your journey in real-time. Your circle sees your exact location until you mark yourself safe.</p>
+      </div>
+      <div class="feat reveal d1">
+        <span class="feat-emo">🔐</span>
+        <div class="feat-title">Private Messaging</div>
+        <p class="feat-desc">End-to-end encrypted chat within your circle. No ads. No algorithms. Just sisters.</p>
+      </div>
+      <div class="feat reveal d2">
+        <span class="feat-emo">⚠️</span>
+        <div class="feat-title">Danger Zone Alerts</div>
+        <p class="feat-desc">Community-verified real-time warnings about unsafe areas, incidents, and suspicious activity near you.</p>
+        <span class="feat-tag">Community powered</span>
+      </div>
+      <div class="feat reveal d3">
+        <span class="feat-emo">✅</span>
+        <div class="feat-title">Women-Only Network</div>
+        <p class="feat-desc">Every user is verified. A private, trusted sisterhood — no strangers allowed without clearance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY ARSHERA -->
+<section id="why">
+  <div class="wrap">
+    <div class="s-label reveal">Why Arshera</div>
+    <h2 class="reveal d1">The problem is real.<br>The solution is <em>here.</em></h2>
+    <div class="why-grid">
+      <div class="why-box why-prob reveal d2">
+        <div class="why-lbl p">⚠ The Problem</div>
+        <h3 class="why-h">Women don't feel safe. And they shouldn't have to accept that.</h3>
+        <ul class="why-list">
+          <li>1 in 3 women experience violence in their lifetime globally</li>
+          <li>South Africa has one of the highest femicide rates in the world</li>
+          <li>Existing apps are generic — not built for women's specific needs</li>
+          <li>No platform connects women to each other in real-time danger</li>
+          <li>Women are forced to rely on luck, not a system that protects them</li>
+        </ul>
+      </div>
+      <div class="why-box why-sol reveal d3">
+        <div class="why-lbl s">✦ The Solution</div>
+        <h3 class="why-h">Arshera turns every woman into a protector and a protected.</h3>
+        <ul class="why-list sol">
+          <li>Real-time SOS that reaches your circle in seconds</li>
+          <li>A private community that genuinely watches out for each other</li>
+          <li>Location sharing without compromising your privacy</li>
+          <li>Community-verified alerts — not just algorithm-filtered noise</li>
+          <li>A movement — not just another app</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="wrap">
+    <div class="s-label reveal">Trust &amp; privacy</div>
+    <h2 class="reveal d1">Built on one foundation:<br><em>your safety, first.</em></h2>
+    <p class="s-desc reveal d2">Every feature, every decision — made with your privacy and security at the core.</p>
+    <div class="trust-grid">
+      <div class="trust-card reveal d1">
+        <div class="trust-ico">🛡</div>
+        <div class="trust-title">Women-Only Verification</div>
+        <p class="trust-desc">Every account is manually verified. No anonymous profiles. No exceptions — ever.</p>
+      </div>
+      <div class="trust-card reveal d2">
+        <div class="trust-ico">🔒</div>
+        <div class="trust-title">Privacy-First Design</div>
+        <p class="trust-desc">End-to-end encryption on all messages. Your data is yours — never sold, never shared.</p>
+      </div>
+      <div class="trust-card reveal d3">
+        <div class="trust-ico">🚫</div>
+        <div class="trust-title">No Strangers</div>
+        <p class="trust-desc">Only verified sisters and your personal circle can see your location or contact you.</p>
+      </div>
+      <div class="trust-card reveal d4">
+        <div class="trust-ico">📵</div>
+        <div class="trust-title">Zero Ads. Ever.</div>
+        <p class="trust-desc">We don't monetize your attention or your data. Safety is not a product — it's a right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WAITLIST -->
+<section id="waitlist">
+  <div class="wrap">
+    <div class="wl-box reveal">
+      <span class="wl-moon">🌙</span>
+      <h2>Be among the first<br>to access <em>Arshera.</em></h2>
+      <p class="wl-desc">
+        We're launching soon — starting in South Africa and going global.<br>
+        Join the waitlist and get early access, exclusive updates, and a founding member badge.
+      </p>
+      <form class="wl-form" id="wlForm" onsubmit="submitWaitlist(event)">
+        <input type="email" id="wlEmail" class="wl-input" placeholder="Enter your email address" required autocomplete="email" />
+        <button type="submit" class="wl-submit">Join the waitlist →</button>
+      </form>
+      <p class="wl-note">No spam, ever. Unsubscribe anytime. Your data stays with us — never sold.</p>
+      <div class="wl-success" id="wlSuccess">✓ You're in! We'll be in touch soon, sister. 🌙</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <div class="f-name">ARSHERA</div>
+    <div class="f-tag">Safety in sisterhood. 🌙</div>
+  </div>
+  <div class="f-links">
+    <a href="mailto:hello@arshera.app">hello@arshera.app</a>
+    <a href="#">Instagram</a>
+    <a href="#">Twitter / X</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Privacy Policy</a>
+  </div>
+  <div class="f-copy">© 2026 Arshera. All rights reserved. Built for women, by women. 🌍</div>
+</footer>
+
+<script>
+  // ── THEME TOGGLE ──
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const icon = document.getElementById('toggleIcon');
+
+  const saved = localStorage.getItem('arshera-theme') || 'dark';
+  html.setAttribute('data-theme', saved);
+  icon.textContent = saved === 'dark' ? '🌙' : '☀️';
+
+  toggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    icon.textContent = next === 'dark' ? '🌙' : '☀️';
+    localStorage.setItem('arshera-theme', next);
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.11 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── NAV SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 55);
+  });
+
+  // ── WAITLIST ──
+  function submitWaitlist(e) {
+    e.preventDefault();
+    const email = document.getElementById('wlEmail').value.trim();
+    if (!email) return;
+    try {
+      const list = JSON.parse(localStorage.getItem('arshera_wl') || '[]');
+      if (!list.includes(email)) { list.push(email); localStorage.setItem('arshera_wl', JSON.stringify(list)); }
+    } catch(_) {}
+    document.getElementById('wlForm').style.display = 'none';
+    document.getElementById('wlSuccess').classList.add('show');
+  }
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
